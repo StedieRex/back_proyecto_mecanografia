@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('documents', function (Blueprint $table) {
             $table->id();
+            // Agregamos nuestras columnas personalizadas
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->string('title');
+            $table->string('original_filename');
+            $table->longText('content'); 
+            
             $table->timestamps();
         });
     }
